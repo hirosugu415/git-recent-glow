@@ -1,0 +1,19 @@
+{
+  "description": "Make recently changed files glow in the Explorer. Files fade to gray as they age, and folders take the average color of what is inside.",
+  "color.level1": "File committed 3–5 weeks ago (dim)",
+  "color.level2": "File committed 2–3 weeks ago (slightly dim)",
+  "color.level3": "File committed 1–2 weeks ago (slightly bright)",
+  "color.level4": "File committed within a week, or with uncommitted changes (bright)",
+  "command.pickPalette": "Pick a Palette",
+  "command.refresh": "Refresh",
+  "config.enabled": "Color file names in the Explorer by how recently they were committed.",
+  "config.folderColor": "How folders are colored.",
+  "config.folderColor.average": "Average level of the colored files inside",
+  "config.folderColor.newest": "Level of the newest file inside",
+  "config.folderColor.off": "Do not color folders",
+  "config.palette": "Color palette. Use the \"Git Recent Glow: Pick a Palette\" command to preview palettes live.",
+  "config.palette.custom": "Use gitRecentGlow.customColors",
+  "config.customColors": "Colors used when gitRecentGlow.palette is \"custom\" (#RRGGBB). Levels in between are interpolated. Applied as soon as you save.",
+  "config.customColors.old": "Color for the oldest level (3–5 weeks ago)",
+  "config.customColors.new": "Color for the newest level (within a week / uncommitted)"
+}

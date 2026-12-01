@@ -1,0 +1,169 @@
+{
+  "name": "git-recent-glow",
+  "displayName": "Git Recent Glow",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "hirosugu415",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hirosugu415/git-recent-glow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hirosugu415/git-recent-glow/issues"
+  },
+  "homepage": "https://github.com/hirosugu415/git-recent-glow#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "explorer",
+    "recent",
+    "fresh",
+    "recency",
+    "highlight",
+    "file decoration",
+    "color"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "workspaceContains:.git"
+  ],
+  "l10n": "./l10n",
+  "contributes": {
+    "colors": [
+      {
+        "id": "gitRecentGlow.level1",
+        "description": "%color.level1%",
+        "defaults": {
+          "dark": "#6A737C",
+          "light": "#A9B1B9",
+          "highContrast": "#6A737C",
+          "highContrastLight": "#A9B1B9"
+        }
+      },
+      {
+        "id": "gitRecentGlow.level2",
+        "description": "%color.level2%",
+        "defaults": {
+          "dark": "#7A94A6",
+          "light": "#7794BF",
+          "highContrast": "#7A94A6",
+          "highContrastLight": "#7794BF"
+        }
+      },
+      {
+        "id": "gitRecentGlow.level3",
+        "description": "%color.level3%",
+        "defaults": {
+          "dark": "#89B5D1",
+          "light": "#4575C2",
+          "highContrast": "#89B5D1",
+          "highContrastLight": "#4575C2"
+        }
+      },
+      {
+        "id": "gitRecentGlow.level4",
+        "description": "%color.level4%",
+        "defaults": {
+          "dark": "#98D8FE",
+          "light": "#0052C2",
+          "highContrast": "#98D8FE",
+          "highContrastLight": "#0052C2"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "gitRecentGlow.pickPalette",
+        "title": "%command.pickPalette%",
+        "category": "Git Recent Glow"
+      },
+      {
+        "command": "gitRecentGlow.refresh",
+        "title": "%command.refresh%",
+        "category": "Git Recent Glow"
+      }
+    ],
+    "configuration": {
+      "title": "Git Recent Glow",
+      "properties": {
+        "gitRecentGlow.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.enabled%"
+        },
+        "gitRecentGlow.folderColor": {
+          "type": "string",
+          "default": "average",
+          "enum": [
+            "average",
+            "newest",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%config.folderColor.average%",
+            "%config.folderColor.newest%",
+            "%config.folderColor.off%"
+          ],
+          "description": "%config.folderColor%"
+        },
+        "gitRecentGlow.palette": {
+          "type": "string",
+          "default": "aqua",
+          "enum": [
+            "aqua",
+            "periwinkle",
+            "lavender",
+            "sakura",
+            "custom"
+          ],
+          "enumDescriptions": [
+            "Aqua (gray → bright aqua)",
+            "Periwinkle (gray → soft blue-violet)",
+            "Lavender (gray → lavender)",
+            "Sakura (gray → cherry-blossom pink)",
+            "%config.palette.custom%"
+          ],
+          "description": "%config.palette%"
+        },
+        "gitRecentGlow.customColors": {
+          "type": "object",
+          "default": {
+            "old": "#6A737C",
+            "new": "#98D8FE"
+          },
+          "properties": {
+            "old": {
+              "type": "string",
+              "format": "color",
+              "description": "%config.customColors.old%"
+            },
+            "new": {
+              "type": "string",
+              "format": "color",
+              "description": "%config.customColors.new%"
+            }
+          },
+          "additionalProperties": false,
+          "description": "%config.customColors%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}

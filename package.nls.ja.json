@@ -1,0 +1,19 @@
+{
+  "description": "最近変更したファイルをエクスプローラーで光らせます。古くなるほど灰色に近づき、フォルダには中のファイルの平均の色が付きます。",
+  "color.level1": "3〜5週間前にコミットされたファイル（暗い）",
+  "color.level2": "2〜3週間前にコミットされたファイル（やや暗い）",
+  "color.level3": "1〜2週間前にコミットされたファイル（やや明るい）",
+  "color.level4": "1週間以内にコミットされたファイル、または未コミットの変更があるファイル（明るい）",
+  "command.pickPalette": "配色を選ぶ",
+  "command.refresh": "再集計",
+  "config.enabled": "最後にコミットされた時期に応じて、エクスプローラーのファイル名に色を付ける",
+  "config.folderColor": "フォルダの色の決め方",
+  "config.folderColor.average": "中の色の付いたファイルの段階の平均",
+  "config.folderColor.newest": "中でいちばん新しいファイルの段階",
+  "config.folderColor.off": "フォルダには色を付けない",
+  "config.palette": "配色。コマンド「Git Recent Glow: 配色を選ぶ」を使うと、見ながら選べる",
+  "config.palette.custom": "gitRecentGlow.customColors を使う",
+  "config.customColors": "gitRecentGlow.palette が custom のときの色（#RRGGBB）。間の段階は自動で補間する。保存するとすぐ反映される",
+  "config.customColors.old": "いちばん古い段階（3〜5週間前）の色",
+  "config.customColors.new": "いちばん新しい段階（1週間以内・未コミット）の色"
+}
