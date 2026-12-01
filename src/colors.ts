@@ -1,6 +1,6 @@
 // Color presets and gradient math. No dependency on vscode, so it can be tested with plain Node.
 
-/** Number of freshness levels: 0 = oldest/dimmest … LEVELS-1 = newest/brightest */
+/** Number of freshness levels: 0 = oldest (white) … LEVELS-1 = newest (most vivid) */
 export const LEVELS = 4;
 /** Files whose last commit is older than this get no color */
 export const LIMIT_DAYS = 35;
@@ -15,28 +15,31 @@ export interface Preset {
   light: Ends;  // light themes (darker colors so they stay readable on white)
 }
 
+// Newest = vivid color, fading toward plain text color as files age (never darker than normal text).
+// Dark themes fade to white; light themes fade to near-black text, so old files stay readable either way.
 // Avoid the Git extension's colors (yellow = modified, green = untracked, red = deleted).
+const OLD = { dark: '#FFFFFF', light: '#24292F' };
 export const PRESETS: Record<string, Preset> = {
   aqua: {
-    label: 'Aqua', description: 'gray → bright aqua',
-    dark: { old: '#6A737C', new: '#98D8FE' }, light: { old: '#A9B1B9', new: '#0052C2' },
+    label: 'Aqua', description: 'vivid aqua → white',
+    dark: { old: OLD.dark, new: '#22CCFF' }, light: { old: OLD.light, new: '#0077D9' },
   },
   periwinkle: {
-    label: 'Periwinkle', description: 'gray → soft blue-violet',
-    dark: { old: '#6A737C', new: '#BCC7FE' }, light: { old: '#A9B1B9', new: '#5B3CD6' },
+    label: 'Periwinkle', description: 'vivid blue-violet → white',
+    dark: { old: OLD.dark, new: '#7F96FF' }, light: { old: OLD.light, new: '#3F51D9' },
   },
   lavender: {
-    label: 'Lavender', description: 'gray → lavender',
-    dark: { old: '#6A737C', new: '#CBB2FF' }, light: { old: '#A9B1B9', new: '#6417C7' },
+    label: 'Lavender', description: 'vivid lavender → white',
+    dark: { old: OLD.dark, new: '#B57BFF' }, light: { old: OLD.light, new: '#7A2BD6' },
   },
   sakura: {
-    label: 'Sakura', description: 'gray → cherry-blossom pink',
-    dark: { old: '#6A737C', new: '#FFB3D4' }, light: { old: '#A9B1B9', new: '#C2186B' },
+    label: 'Sakura', description: 'vivid pink → white',
+    dark: { old: OLD.dark, new: '#FF6FB5' }, light: { old: OLD.light, new: '#C2186B' },
   },
 };
 export const DEFAULT_PRESET = 'aqua';
 
-/** Last-commit age (seconds) → level (0 = dim … LEVELS-1 = bright). undefined if older than LIMIT_DAYS */
+/** Last-commit age (seconds) → level (0 = faded/white … LEVELS-1 = vivid). undefined if older than LIMIT_DAYS */
 export function levelOf(ageSec: number): number | undefined {
   const days = ageSec / 86400;
   const i = STEPS_DAYS.findIndex(limit => days < limit);

@@ -1,5 +1,5 @@
 // Colors file names in the Explorer by freshness:
-// recently committed (or uncommitted) files are bright, older ones fade to gray, and folders get the average.
+// recently committed (or uncommitted) files are vivid, older ones fade to white, and folders get the average.
 import * as vscode from 'vscode';
 import * as path from 'path';
 import { LEVELS, LIMIT_DAYS, colorId, levelOf } from './colors';
@@ -15,10 +15,10 @@ function key(fsPath: string): string {
 
 function levelName(level: number): string {
   return [
-    vscode.l10n.t('dim (3–5 weeks ago)'),
-    vscode.l10n.t('slightly dim (2–3 weeks ago)'),
-    vscode.l10n.t('slightly bright (1–2 weeks ago)'),
-    vscode.l10n.t('bright (within a week)'),
+    vscode.l10n.t('white (3–5 weeks ago)'),
+    vscode.l10n.t('pale (2–3 weeks ago)'),
+    vscode.l10n.t('light (1–2 weeks ago)'),
+    vscode.l10n.t('vivid (within a week)'),
   ][level];
 }
 
@@ -38,6 +38,7 @@ export class FreshnessDecorationProvider implements vscode.FileDecorationProvide
   private dirty = new Set<string>();
   private folders = new Map<string, { level: number; files: number }>();
   private folderMode: FolderColor = 'average';
+  private sparkle = true;
 
   constructor(private readonly root: string) {}
 
@@ -46,6 +47,7 @@ export class FreshnessDecorationProvider implements vscode.FileDecorationProvide
     const gen = ++this.generation;
     this.enabled = cfg.get<boolean>('enabled', true);
     this.folderMode = cfg.get<FolderColor>('folderColor', 'average');
+    this.sparkle = cfg.get<boolean>('sparkle', true);
 
     if (this.enabled) {
       const r = await getRecency(this.root, LIMIT_DAYS);
@@ -102,16 +104,21 @@ export class FreshnessDecorationProvider implements vscode.FileDecorationProvide
         : vscode.l10n.t('Average of {0} colored files: {1}', folder.files, levelName(folder.level));
       deco = new vscode.FileDecoration(undefined, tooltip, new vscode.ThemeColor(colorId(folder.level)));
     } else if (this.dirty.has(k)) {
-      deco = new vscode.FileDecoration(undefined, vscode.l10n.t('Uncommitted changes'), new vscode.ThemeColor(colorId(LEVELS - 1)));
+      deco = new vscode.FileDecoration(this.badge(LEVELS - 1), vscode.l10n.t('Uncommitted changes'), new vscode.ThemeColor(colorId(LEVELS - 1)));
     } else {
       const t = this.lastCommit.get(k);
       const level = t === undefined ? undefined : levelOf(Date.now() / 1000 - t);
       if (t === undefined || level === undefined) { return undefined; } // older than 5 weeks, or ignored
       const tooltip = vscode.l10n.t('Last change: {0} ({1})', formatAgo(Date.now() / 1000 - t), new Date(t * 1000).toLocaleDateString());
-      deco = new vscode.FileDecoration(undefined, tooltip, new vscode.ThemeColor(colorId(level)));
+      deco = new vscode.FileDecoration(this.badge(level), tooltip, new vscode.ThemeColor(colorId(level)));
     }
     deco.propagate = false; // we color folders ourselves
     return deco;
+  }
+
+  /** A sparkle on the right of the newest files (files only, not folders) */
+  private badge(level: number): string | undefined {
+    return this.sparkle && level === LEVELS - 1 ? '✦' : undefined;
   }
 
   dispose(): void { this.emitter.dispose(); }

@@ -2,7 +2,7 @@
   "name": "git-recent-glow",
   "displayName": "Git Recent Glow",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "hirosugu415",
   "license": "MIT",
   "repository": {
@@ -42,40 +42,40 @@
         "id": "gitRecentGlow.level1",
         "description": "%color.level1%",
         "defaults": {
-          "dark": "#6A737C",
-          "light": "#A9B1B9",
-          "highContrast": "#6A737C",
-          "highContrastLight": "#A9B1B9"
+          "dark": "#FFFFFF",
+          "light": "#24292F",
+          "highContrast": "#FFFFFF",
+          "highContrastLight": "#24292F"
         }
       },
       {
         "id": "gitRecentGlow.level2",
         "description": "%color.level2%",
         "defaults": {
-          "dark": "#7A94A6",
-          "light": "#7794BF",
-          "highContrast": "#7A94A6",
-          "highContrastLight": "#7794BF"
+          "dark": "#C7EFFF",
+          "light": "#264364",
+          "highContrast": "#C7EFFF",
+          "highContrastLight": "#264364"
         }
       },
       {
         "id": "gitRecentGlow.level3",
         "description": "%color.level3%",
         "defaults": {
-          "dark": "#89B5D1",
-          "light": "#4575C2",
-          "highContrast": "#89B5D1",
-          "highContrastLight": "#4575C2"
+          "dark": "#88DEFF",
+          "light": "#205D9C",
+          "highContrast": "#88DEFF",
+          "highContrastLight": "#205D9C"
         }
       },
       {
         "id": "gitRecentGlow.level4",
         "description": "%color.level4%",
         "defaults": {
-          "dark": "#98D8FE",
-          "light": "#0052C2",
-          "highContrast": "#98D8FE",
-          "highContrastLight": "#0052C2"
+          "dark": "#22CCFF",
+          "light": "#0077D9",
+          "highContrast": "#22CCFF",
+          "highContrastLight": "#0077D9"
         }
       }
     ],
@@ -114,6 +114,11 @@
           ],
           "description": "%config.folderColor%"
         },
+        "gitRecentGlow.sparkle": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.sparkle%"
+        },
         "gitRecentGlow.palette": {
           "type": "string",
           "default": "aqua",
@@ -125,10 +130,10 @@
             "custom"
           ],
           "enumDescriptions": [
-            "Aqua (gray → bright aqua)",
-            "Periwinkle (gray → soft blue-violet)",
-            "Lavender (gray → lavender)",
-            "Sakura (gray → cherry-blossom pink)",
+            "Aqua (vivid aqua → white)",
+            "Periwinkle (vivid blue-violet → white)",
+            "Lavender (vivid lavender → white)",
+            "Sakura (vivid pink → white)",
             "%config.palette.custom%"
           ],
           "description": "%config.palette%"
@@ -136,8 +141,8 @@
         "gitRecentGlow.customColors": {
           "type": "object",
           "default": {
-            "old": "#6A737C",
-            "new": "#98D8FE"
+            "old": "#FFFFFF",
+            "new": "#22CCFF"
           },
           "properties": {
             "old": {

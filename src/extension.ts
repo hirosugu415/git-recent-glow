@@ -45,7 +45,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
   context.subscriptions.push(
     vscode.commands.registerCommand('gitRecentGlow.refresh', () => schedule(0)),
-    vscode.workspace.onDidSaveTextDocument(() => schedule()), // saved file becomes "uncommitted" → bright
+    vscode.workspace.onDidSaveTextDocument(() => schedule()), // saved file becomes "uncommitted" → vivid
     vscode.workspace.onDidCreateFiles(() => schedule()),
     vscode.workspace.onDidDeleteFiles(() => schedule()),
     vscode.workspace.onDidRenameFiles(() => schedule()),

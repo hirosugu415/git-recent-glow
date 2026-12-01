@@ -1,9 +1,9 @@
 {
-  "description": "最近変更したファイルをエクスプローラーで光らせます。古くなるほど灰色に近づき、フォルダには中のファイルの平均の色が付きます。",
-  "color.level1": "3〜5週間前にコミットされたファイル（暗い）",
-  "color.level2": "2〜3週間前にコミットされたファイル（やや暗い）",
-  "color.level3": "1〜2週間前にコミットされたファイル（やや明るい）",
-  "color.level4": "1週間以内にコミットされたファイル、または未コミットの変更があるファイル（明るい）",
+  "description": "最近変更したファイルをエクスプローラーで光らせます。いちばん新しいファイルは鮮やかな水色で、古くなるほど白に近づきます。フォルダには中のファイルの平均の色が付きます。",
+  "color.level1": "3〜5週間前にコミットされたファイル（白）",
+  "color.level2": "2〜3週間前にコミットされたファイル（淡い）",
+  "color.level3": "1〜2週間前にコミットされたファイル（やや鮮やか）",
+  "color.level4": "1週間以内にコミットされたファイル、または未コミットの変更があるファイル（鮮やか）",
   "command.pickPalette": "配色を選ぶ",
   "command.refresh": "再集計",
   "config.enabled": "最後にコミットされた時期に応じて、エクスプローラーのファイル名に色を付ける",
@@ -15,5 +15,6 @@
   "config.palette.custom": "gitRecentGlow.customColors を使う",
   "config.customColors": "gitRecentGlow.palette が custom のときの色（#RRGGBB）。間の段階は自動で補間する。保存するとすぐ反映される",
   "config.customColors.old": "いちばん古い段階（3〜5週間前）の色",
-  "config.customColors.new": "いちばん新しい段階（1週間以内・未コミット）の色"
+  "config.customColors.new": "いちばん新しい段階（1週間以内・未コミット）の色",
+  "config.sparkle": "いちばん新しい段階のファイル（1週間以内・未コミット）の右に ✦ を付ける"
 }

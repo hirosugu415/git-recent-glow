@@ -2,7 +2,7 @@
 
 **Make recently changed files glow in the Explorer.**
 
-Git Recent Glow colors file names in the Explorer by how recently they were committed. Files you worked on this week are bright; files fade to gray as they age; anything older than five weeks keeps its normal color. Folders take the average color of the files inside, so you can tell at a glance where the recent work is.
+Git Recent Glow colors file names in the Explorer by how recently they were committed. Files you worked on this week are vivid aqua; they fade toward white as they age (never darker than normal text); anything older than five weeks keeps its normal color. Folders take the average color of the files inside, so you can tell at a glance where the recent work is.
 
 [日本語の説明はこちら (Japanese)](README.ja.md)
 
@@ -12,33 +12,34 @@ Git Recent Glow colors file names in the Explorer by how recently they were comm
 
   | Last commit | Level |
   |---|---|
-  | Within 1 week, or uncommitted changes / new files | bright |
-  | 1–2 weeks ago | slightly bright |
-  | 2–3 weeks ago | slightly dim |
-  | 3–5 weeks ago | dim |
+  | Within 1 week, or uncommitted changes / new files | vivid aqua |
+  | 1–2 weeks ago | light aqua |
+  | 2–3 weeks ago | pale aqua |
+  | 3–5 weeks ago | white |
   | 5+ weeks ago | no color |
 
+- **Sparkle for the newest files**: files in the newest level get a ✦ badge on the right (`gitRecentGlow.sparkle` to turn it off).
 - **Folder colors**: each folder gets the average level of the colored files inside it (or the newest one, if you prefer).
 - **Tooltips**: hover a file to see `Last change: 3 days ago (11/28/2026)`.
 - **Live palette picker**: run **Git Recent Glow: Pick a Palette** and move through the list with ↑↓; the Explorer recolors as you go. Enter applies, Esc reverts.
-- **Light and dark themes**: each palette has a darker variant for light themes, picked automatically.
+- **Light and dark themes**: on light themes, files fade toward normal dark text instead of white, picked automatically.
 - **Lightweight**: three git commands per refresh, debounced. Refreshes on save, commit, branch switch, and every 10 minutes.
 
 ## Palettes
 
 | Name | Colors |
 |---|---|
-| Aqua (default) | gray → bright aqua |
-| Periwinkle | gray → soft blue-violet |
-| Lavender | gray → lavender |
-| Sakura | gray → cherry-blossom pink |
+| Aqua (default) | vivid aqua → white |
+| Periwinkle | vivid blue-violet → white |
+| Lavender | vivid lavender → white |
+| Sakura | vivid pink → white |
 | Custom | your own `old` / `new` colors |
 
 For a custom palette, pick **Custom** in the palette picker (it opens `settings.json`), then edit:
 
 ```jsonc
 "gitRecentGlow.palette": "custom",
-"gitRecentGlow.customColors": { "old": "#6A737C", "new": "#98D8FE" }
+"gitRecentGlow.customColors": { "old": "#FFFFFF", "new": "#22CCFF" }
 ```
 
 The two levels in between are interpolated in the OKLab color space, so the middle colors stay clean. Changes apply as soon as you save.
@@ -49,10 +50,11 @@ The two levels in between are interpolated in the OKLab color space, so the midd
 |---|---|---|
 | `gitRecentGlow.enabled` | `true` | Turn the coloring on or off |
 | `gitRecentGlow.folderColor` | `average` | `average` = average of the files inside, `newest` = newest file inside, `off` = no folder colors |
+| `gitRecentGlow.sparkle` | `true` | Show a ✦ badge on the newest files |
 | `gitRecentGlow.palette` | `aqua` | `aqua` / `periwinkle` / `lavender` / `sakura` / `custom` |
-| `gitRecentGlow.customColors` | `{ "old": "#6A737C", "new": "#98D8FE" }` | Colors for the `custom` palette |
+| `gitRecentGlow.customColors` | `{ "old": "#FFFFFF", "new": "#22CCFF" }` | Colors for the `custom` palette |
 
-You can also override individual levels with `workbench.colorCustomizations` (`gitRecentGlow.level1` = dim … `gitRecentGlow.level4` = bright).
+You can also override individual levels with `workbench.colorCustomizations` (`gitRecentGlow.level1` = white … `gitRecentGlow.level4` = vivid).
 
 ## Things to know
 

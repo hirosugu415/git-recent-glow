@@ -1,8 +1,4 @@
 {
-  "dim (3–5 weeks ago)": "暗い（3〜5週間前）",
-  "slightly dim (2–3 weeks ago)": "やや暗い（2〜3週間前）",
-  "slightly bright (1–2 weeks ago)": "やや明るい（1〜2週間前）",
-  "bright (within a week)": "明るい（1週間以内）",
   "{0} min ago": "{0}分前",
   "{0} h ago": "{0}時間前",
   "{0} days ago": "{0}日前",
@@ -14,8 +10,12 @@
   "Use the \"old\" / \"new\" colors in the gitRecentGlow.customColors setting": "設定 gitRecentGlow.customColors の old / new の色を使う",
   "Git Recent Glow: Pick a palette (↑↓ to preview, Enter to apply, Esc to cancel)": "Git Recent Glow: 配色を選ぶ（↑↓ で試す、Enter で決定、Esc で元に戻す）",
   "Git Recent Glow: could not write settings: {0}": "Git Recent Glow: 設定を書き込めませんでした: {0}",
-  "gray → bright aqua": "灰色 → 明るい水色",
-  "gray → soft blue-violet": "灰色 → 淡い青紫",
-  "gray → lavender": "灰色 → ラベンダー",
-  "gray → cherry-blossom pink": "灰色 → さくら色"
+  "white (3–5 weeks ago)": "白（3〜5週間前）",
+  "pale (2–3 weeks ago)": "淡い（2〜3週間前）",
+  "light (1–2 weeks ago)": "やや鮮やか（1〜2週間前）",
+  "vivid (within a week)": "鮮やか（1週間以内）",
+  "vivid aqua → white": "鮮やかな水色 → 白",
+  "vivid blue-violet → white": "鮮やかな青紫 → 白",
+  "vivid lavender → white": "鮮やかなラベンダー → 白",
+  "vivid pink → white": "鮮やかなピンク → 白"
 }
